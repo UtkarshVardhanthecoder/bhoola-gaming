@@ -1,0 +1,15 @@
+{
+  "name": "bhoolagaming",
+  "version": "1.0.0",
+  "description": "A Stake.com-like online casino platform with psychedelic Shiva theme.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "vercel": "^52.0.0"
+  }
+}

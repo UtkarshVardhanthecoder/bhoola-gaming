@@ -7,384 +7,59 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        :root {
-            --bg: #0a0612;
-            --bg2: #120a1f;
-            --bg3: #1a0d2e;
-            --purple: #9b30ff;
-            --purple2: #bf40ff;
-            --purple3: #7b1fa2;
-            --cyan: #00ffff;
-            --gold: #ffd700;
-            --white: #f0e6ff;
-            --gray: #9966cc;
-            --dark: #1a0a2e;
-            --red: #ff3366;
-            --green: #00ff88;
-        }
-
-        body {
-            font-family: 'JetBrains Mono', monospace;
-            background: var(--bg);
-            color: var(--white);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        .psychedelic-bg {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: radial-gradient(ellipse at 30% 30%, rgba(155, 48, 255, 0.15) 0%, transparent 50%),
-                        radial-gradient(ellipse at 70% 70%, rgba(255, 0, 255, 0.12) 0%, transparent 50%),
-                        radial-gradient(ellipse at 50% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 40%),
-                        var(--bg);
-            z-index: -2;
-        }
-
+        :root { --bg: #0a0612; --bg2: #120a1f; --bg3: #1a0d2e; --purple: #9b30ff; --purple2: #bf40ff; --purple3: #7b1fa2; --cyan: #00ffff; --gold: #ffd700; --white: #f0e6ff; --gray: #9966cc; --dark: #1a0a2e; --red: #ff3366; --green: #00ff88; }
+        body { font-family: 'JetBrains Mono', monospace; background: var(--bg); color: var(--white); min-height: 100vh; overflow-x: hidden; }
+        .psychedelic-bg { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 30% 30%, rgba(155, 48, 255, 0.15) 0%, transparent 50%), radial-gradient(ellipse at 70% 70%, rgba(255, 0, 255, 0.12) 0%, transparent 50%), var(--bg); z-index: -2; }
         a { text-decoration: none; color: inherit; }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.8rem 2rem;
-            background: linear-gradient(180deg, rgba(155, 48, 255, 0.2), rgba(10, 6, 18, 0.95));
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(155, 48, 255, 0.3);
-        }
-
-        .logo { font-size: 1.5rem; font-weight: 900; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 15px var(--purple2); }
-        .logo span { color: var(--purple2); }
-        .back { color: var(--gray); font-size: 0.9rem; }
-        .back:hover { color: var(--purple2); }
-
-        .info-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.6rem 2rem;
-            background: rgba(26, 13, 46, 0.6);
-        }
-
-        .game-title h1 { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; text-shadow: 0 0 15px var(--purple2); }
-        .game-title span { color: var(--cyan); font-size: 0.8rem; }
-
-        .balance-box {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(155, 48, 255, 0.15);
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            border: 1px solid var(--purple3);
-        }
-
-        .balance-label { color: var(--gray); font-size: 0.7rem; }
-        .balance-value { color: var(--purple2); font-weight: 700; font-size: 1rem; text-shadow: 0 0 10px var(--purple2); }
-
-        /* MAIN GAME AREA */
-        .game-wrapper {
-            display: flex;
-            padding: 1rem;
-            gap: 1rem;
-        }
-
-        .controls-sidebar {
-            width: 260px;
-            background: linear-gradient(135deg, rgba(155, 48, 255, 0.1), rgba(26, 13, 46, 0.9));
-            border: 2px solid var(--purple3);
-            border-radius: 16px;
-            padding: 1.2rem;
-        }
-
-        .control-group {
-            margin-bottom: 1.2rem;
-        }
-
-        .control-label {
-            color: var(--gray);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .risk-buttons {
-            display: flex;
-            gap: 0.3rem;
-        }
-
-        .risk-btn {
-            flex: 1;
-            background: var(--bg3);
-            border: 1px solid var(--purple3);
-            color: var(--gray);
-            padding: 0.6rem 0.5rem;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .risk-btn:hover, .risk-btn.active {
-            border-color: var(--purple2);
-            color: var(--purple2);
-            background: rgba(155, 48, 255, 0.2);
-        }
-
-        .row-slider {
-            width: 100%;
-            background: var(--bg3);
-            border: 1px solid var(--purple3);
-            border-radius: 8px;
-            padding: 0.5rem;
-            color: var(--white);
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.2rem;
-            text-align: center;
-        }
-
-        .bet-input-group {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .bet-btn-sm {
-            width: 40px;
-            height: 40px;
-            background: var(--bg3);
-            border: 2px solid var(--purple3);
-            color: var(--white);
-            font-size: 1.4rem;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .bet-btn-sm:hover { border-color: var(--purple2); }
-
-        .bet-amount {
-            flex: 1;
-            font-size: 1.6rem;
-            font-weight: 700;
-            font-family: 'Orbitron', sans-serif;
-            color: var(--purple2);
-            text-align: center;
-            text-shadow: 0 0 15px var(--purple2);
-        }
-
-        .preset-btns {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.4rem;
-        }
-
-        .preset-btn {
-            background: var(--bg3);
-            border: 1px solid var(--purple3);
-            color: var(--gray);
-            padding: 0.5rem;
-            border-radius: 6px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .preset-btn:hover {
-            border-color: var(--purple2);
-            color: var(--purple2);
-        }
-
-        .bet-btn-main {
-            width: 100%;
-            background: linear-gradient(135deg, var(--purple2), var(--purple3));
-            color: var(--white);
-            padding: 1rem;
-            font-size: 1.2rem;
-            font-weight: 800;
-            font-family: 'Orbitron', sans-serif;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            text-transform: uppercase;
-            box-shadow: 0 0 25px rgba(155, 48, 255, 0.4);
-            transition: all 0.3s;
-        }
-
-        .bet-btn-main:hover:not(:disabled) {
-            box-shadow: 0 0 40px var(--purple2);
-            transform: translateY(-2px);
-        }
-
-        .bet-btn-main:disabled {
-            background: var(--dark);
-            color: var(--gray);
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-
-        .auto-bet-section {
-            padding-top: 1rem;
-            border-top: 1px solid var(--purple3);
-            margin-top: 1rem;
-        }
-
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .checkbox-group input {
-            width: 20px;
-            height: 20px;
-            accent-color: var(--purple2);
-        }
-
-        .checkbox-group label {
-            color: var(--gray);
-            font-size: 0.85rem;
-        }
-
-        /* PLINKO BOARD */
-        .plinko-board-container {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .plinko-board {
-            width: 500px;
-            height: 500px;
-            background: linear-gradient(135deg, rgba(155, 48, 255, 0.1), rgba(26, 13, 46, 0.9));
-            border: 2px solid var(--purple3);
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .plinko-peg {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background: var(--gray);
-            border-radius: 50%;
-            box-shadow: 0 0 5px rgba(255,255,255,0.2);
-        }
-
-        .plinko-ball {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: radial-gradient(circle, var(--purple2), var(--purple));
-            border-radius: 50%;
-            box-shadow: 0 0 15px var(--purple2), 0 0 30px var(--purple);
-            display: none;
-            z-index: 10;
-        }
-
-        .multiplier-slots {
-            position: absolute;
-            bottom: 10px;
-            left: 10px;
-            right: 10px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .mult-slot {
-            text-align: center;
-            padding: 0.5rem 0.3rem;
-            border-radius: 6px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            font-family: 'Orbitron', sans-serif;
-            min-width: 35px;
-        }
-
-        /* RESULTS */
-        .results-section {
-            display: flex;
-            flex-direction: column;
-            width: 200px;
-            background: linear-gradient(135deg, rgba(155, 48, 255, 0.1), rgba(26, 13, 46, 0.9));
-            border: 2px solid var(--purple3);
-            border-radius: 16px;
-            padding: 1rem;
-        }
-
-        .total-bet {
-            color: var(--gray);
-            font-size: 0.75rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .total-bet span {
-            color: var(--purple2);
-            font-weight: 700;
-            font-size: 1rem;
-        }
-
-        .win-multiplier {
-            font-size: 2.5rem;
-            font-weight: 900;
-            font-family: 'Orbitron', sans-serif;
-            color: var(--green);
-            text-shadow: 0 0 20px var(--green);
-        }
-
-        .multipliers-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-            margin-top: 1rem;
-        }
-
-        .mult-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.7rem;
-        }
-
-        .mult-row .val { color: var(--cyan); font-weight: 700; }
-        .mult-row .chance { color: var(--gray); }
-
-        @media (max-width: 1000px) {
-            .game-wrapper { flex-direction: column; }
-            .controls-sidebar, .results-section { width: 100%; }
-            .plinko-board { width: 100%; height: 400px; }
-        }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 2rem; background: linear-gradient(180deg, rgba(155, 48, 255, 0.2), rgba(10, 6, 18, 0.95)); border-bottom: 1px solid rgba(155, 48, 255, 0.3); }
+        .logo { font-size: 1.5rem; font-weight: 900; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 15px var(--purple2); } .logo span { color: var(--purple2); } .back { color: var(--gray); } .back:hover { color: var(--purple2); }
+        .info-bar { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 2rem; background: rgba(26, 13, 46, 0.6); }
+        .game-title h1 { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; text-shadow: 0 0 15px var(--purple2); } .game-title span { color: var(--cyan); font-size: 0.8rem; }
+        .balance-box { display: flex; align-items: center; gap: 0.5rem; background: rgba(155, 48, 255, 0.15); padding: 0.5rem 1rem; border-radius: 25px; border: 1px solid var(--purple3); }
+        .balance-label { color: var(--gray); font-size: 0.7rem; } .balance-value { color: var(--purple2); font-weight: 700; font-size: 1rem; text-shadow: 0 0 10px var(--purple2); }
+        .game-wrapper { display: flex; padding: 1rem; gap: 1rem; }
+        .controls-sidebar { width: 260px; background: linear-gradient(135deg, rgba(155, 48, 255, 0.1), rgba(26, 13, 46, 0.9)); border: 2px solid var(--purple3); border-radius: 16px; padding: 1.2rem; }
+        .control-group { margin-bottom: 1.2rem; }
+        .control-label { color: var(--gray); font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+        .risk-buttons { display: flex; gap: 0.3rem; }
+        .risk-btn { flex: 1; background: var(--bg3); border: 1px solid var(--purple3); color: var(--gray); padding: 0.6rem 0.5rem; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+        .risk-btn:hover, .risk-btn.active { border-color: var(--purple2); color: var(--purple2); background: rgba(155, 48, 255, 0.2); }
+        .row-slider { width: 100%; background: var(--bg3); border: 1px solid var(--purple3); border-radius: 8px; padding: 0.5rem; color: var(--white); font-family: 'Orbitron', sans-serif; font-size: 1.2rem; text-align: center; }
+        .bet-input-group { display: flex; align-items: center; gap: 0.5rem; }
+        .bet-btn-sm { width: 40px; height: 40px; background: var(--bg3); border: 2px solid var(--purple3); color: var(--white); font-size: 1.4rem; border-radius: 8px; cursor: pointer; transition: all 0.2s; } .bet-btn-sm:hover { border-color: var(--purple2); }
+        .bet-amount { flex: 1; font-size: 1.6rem; font-weight: 700; font-family: 'Orbitron', sans-serif; color: var(--purple2); text-align: center; text-shadow: 0 0 15px var(--purple2); }
+        .preset-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+        .preset-btn { background: var(--bg3); border: 1px solid var(--purple3); color: var(--gray); padding: 0.5rem; border-radius: 6px; font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.2s; } .preset-btn:hover { border-color: var(--purple2); color: var(--purple2); }
+        .bet-btn-main { width: 100%; background: linear-gradient(135deg, var(--purple2), var(--purple3)); color: var(--white); padding: 1rem; font-size: 1.2rem; font-weight: 800; font-family: 'Orbitron', sans-serif; border: none; border-radius: 10px; cursor: pointer; text-transform: uppercase; box-shadow: 0 0 25px rgba(155, 48, 255, 0.4); transition: all 0.3s; }
+        .bet-btn-main:hover:not(:disabled) { box-shadow: 0 0 40px var(--purple2); transform: translateY(-2px); }
+        .bet-btn-main:disabled { background: var(--dark); color: var(--gray); cursor: not-allowed; box-shadow: none; }
+        .auto-bet-section { padding-top: 1rem; border-top: 1px solid var(--purple3); margin-top: 1rem; }
+        .checkbox-group { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem; }
+        .checkbox-group input { width: 20px; height: 20px; accent-color: var(--purple2); }
+        .checkbox-group label { color: var(--gray); font-size: 0.85rem; }
+        .plinko-board-container { flex: 1; display: flex; justify-content: center; align-items: center; }
+        .plinko-board { width: 500px; height: 550px; background: linear-gradient(135deg, rgba(155, 48, 255, 0.1), rgba(26, 13, 46, 0.9)); border: 2px solid var(--purple3); border-radius: 20px; position: relative; overflow: hidden; }
+        .plinko-peg { position: absolute; width: 12px; height: 12px; background: radial-gradient(circle, var(--gray), var(--purple3)); border-radius: 50%; box-shadow: 0 0 5px rgba(255,255,255,0.2); }
+        .plinko-ball { position: absolute; width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, var(--purple2), var(--purple)); border-radius: 50%; box-shadow: 0 0 15px var(--purple2), 0 0 30px var(--purple); display: none; z-index: 10; }
+        .results-section { width: 200px; background: linear-gradient(135deg, rgba(155, 48, 255, 0.1), rgba(26, 13, 46, 0.9)); border: 2px solid var(--purple3); border-radius: 16px; padding: 1rem; }
+        .result-item { color: var(--gray); font-size: 0.75rem; margin-bottom: 0.5rem; } .result-item span { color: var(--purple2); font-weight: 700; font-size: 1rem; }
+        .win-mult { font-size: 3rem; font-weight: 900; font-family: 'Orbitron', sans-serif; color: var(--green); text-shadow: 0 0 20px var(--green); text-align: center; }
+        .multipliers-list { display: flex; flex-direction: column; gap: 0.2rem; margin-top: 1rem; }
+        .mult-row { display: flex; justify-content: space-between; font-size: 0.65rem; } .mult-row .val { color: var(--cyan); font-weight: 700; } .mult-row .chance { color: var(--gray); }
+        @media (max-width: 1000px) { .game-wrapper { flex-direction: column; } .controls-sidebar, .results-section { width: 100%; } .plinko-board { width: 100%; height: 400px; } }
     </style>
 </head>
 <body>
     <div class="psychedelic-bg"></div>
-    
     <header>
         <a href="/" class="logo">BHOOLA<span>GAMING</span></a>
         <a href="/games" class="back">← Back</a>
     </header>
-
     <div class="info-bar">
-        <div class="game-title">
-            <h1>PLINKO</h1>
-            <span>Bhoola Originals • 97% RTP</span>
-        </div>
-        <div class="balance-box">
-            <span class="balance-label">BALANCE</span>
-            <span class="balance-value">$<span id="balance">10,000.00</span></span>
-        </div>
+        <div class="game-title"><h1>PLINKO</h1><span>Bhoola Originals • 97% RTP</span></div>
+        <div class="balance-box"><span class="balance-label">BALANCE</span><span class="balance-value">$<span id="balance">10,000.00</span></span></div>
     </div>
-
     <div class="game-wrapper">
-        <!-- CONTROLS -->
         <div class="controls-sidebar">
             <div class="control-group">
                 <label class="control-label">Risk Level</label>
@@ -394,12 +69,10 @@
                     <button class="risk-btn" onclick="setRisk('high')" id="riskHigh">HIGH</button>
                 </div>
             </div>
-
             <div class="control-group">
                 <label class="control-label">Rows: <span id="rowCount">8</span></label>
                 <input type="range" class="row-slider" min="8" max="16" value="8" id="rowSlider" onchange="updateRows()">
             </div>
-
             <div class="control-group">
                 <label class="control-label">Bet Amount</label>
                 <div class="bet-input-group">
@@ -408,266 +81,92 @@
                     <button class="bet-btn-sm" onclick="changeBet(10)">+</button>
                 </div>
             </div>
-
             <div class="control-group">
                 <div class="preset-btns">
-                    <button class="preset-btn" onclick="setBet(1)">1</button>
-                    <button class="preset-btn" onclick="setBet(5)">5</button>
-                    <button class="preset-btn" onclick="setBet(10)">10</button>
-                    <button class="preset-btn" onclick="setBet(25)">25</button>
-                    <button class="preset-btn" onclick="setBet(50)">50</button>
-                    <button class="preset-btn" onclick="setBet(100)">100</button>
-                    <button class="preset-btn" onclick="setBet(250)">250</button>
-                    <button class="preset-btn" onclick="setBet(500)">500</button>
+                    <button class="preset-btn" onclick="setBet(1)">$1</button>
+                    <button class="preset-btn" onclick="setBet(5)">$5</button>
+                    <button class="preset-btn" onclick="setBet(10)">$10</button>
+                    <button class="preset-btn" onclick="setBet(25)">$25</button>
+                    <button class="preset-btn" onclick="setBet(50)">$50</button>
+                    <button class="preset-btn" onclick="setBet(100)">$100</button>
+                    <button class="preset-btn" onclick="setBet(250)">$250</button>
+                    <button class="preset-btn" onclick="setBet(500)">$500</button>
                 </div>
             </div>
-
             <button class="bet-btn-main" id="betBtn" onclick="dropBall()">DROP BALL</button>
-
             <div class="auto-bet-section">
-                <div class="checkbox-group">
-                    <input type="checkbox" id="autoBet" onchange="toggleAuto()">
-                    <label for="autoBet">Auto Bet</label>
-                </div>
+                <div class="checkbox-group"><input type="checkbox" id="autoBet" onchange="toggleAuto()"><label for="autoBet">Auto Bet</label></div>
                 <div id="autoOptions" style="display: none;">
-                    <label class="control-label"># of Bets</label>
+                    <label class="control-label"># of Drops</label>
                     <input type="number" class="row-slider" value="10" id="autoCount" min="1" max="100">
                 </div>
             </div>
         </div>
-
-        <!-- PLINKO BOARD -->
         <div class="plinko-board-container">
-            <div class="plinko-board" id="plinkoBoard">
-                <div class="plinko-ball" id="plinkoBall"></div>
-            </div>
+            <div class="plinko-board" id="plinkoBoard"><div class="plinko-ball" id="plinkoBall"></div></div>
         </div>
-
-        <!-- RESULTS -->
         <div class="results-section">
-            <div class="total-bet">Total Bet: $<span id="totalBet">0.00</span></div>
-            <div class="total-bet">Winnings: $<span id="winnings">0.00</span></div>
-            <div class="winning-mult">x<span id="winMult">0</span></div>
+            <div class="result-item">Total Bet: $<span id="totalBet">0.00</span></div>
+            <div class="result-item">Winnings: $<span id="winnings">0.00</span></div>
+            <div class="win-mult">x<span id="winMult">0</span></div>
             <div class="multipliers-list" id="multList"></div>
         </div>
     </div>
-
     <script>
-        // Risk multipliers (like Stake)
         const multipliers = {
             low: [0.5, 1, 2, 3, 5, 10, 25, 20, 10, 5, 3, 2, 1, 0.5],
             medium: [0.4, 0.8, 1.5, 2, 4, 8, 20, 50, 20, 8, 4, 2, 1.5, 0.8, 0.4],
             high: [0.2, 0.4, 0.6, 1, 2, 5, 10, 100, 10, 5, 2, 1, 0.6, 0.4, 0.2]
         };
-
-        let balance = 10000;
-        let bet = 10;
-        let risk = 'medium';
-        let rows = 8;
-        let playing = false;
-        let autoMode = false;
-
-        // Sound
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        let audioCtx = null;
-
-        function playSound(freq, duration, type = 'sine', volume = 0.2) {
-            if (!audioCtx) audioCtx = new AudioContext();
-            try {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
-            } catch(e) {}
-        }
-
-        function setRisk(level) {
-            risk = level;
-            document.querySelectorAll('.risk-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('risk' + level.charAt(0).toUpperCase() + level.slice(1)).classList.add('active');
-            updateMultiplierDisplay();
-        }
-
-        function updateRows() {
-            rows = parseInt(document.getElementById('rowSlider').value);
-            document.getElementById('rowCount').textContent = rows;
-            createBoard();
-            updateMultiplierDisplay();
-        }
-
-        function changeBet(delta) {
-            bet = Math.max(1, bet + delta);
-            document.getElementById('betAmount').textContent = bet;
-            updateTotalBet();
-        }
-
-        function setBet(amount) {
-            bet = amount;
-            document.getElementById('betAmount').textContent = bet;
-            updateTotalBet();
-        }
-
-        function toggleAuto() {
-            autoMode = document.getElementById('autoBet').checked;
-            document.getElementById('autoOptions').style.display = autoMode ? 'block' : 'none';
-        }
-
+        let balance = 10000, bet = 10, risk = 'medium', rows = 8, playing = false, autoMode = false;
+        function playSound(f, d, t = 'sine', v = 0.2) { try { const c = new (window.AudioContext || window.webkitAudioContext)(); const o = c.createOscillator(); const g = c.createGain(); o.type = t; o.frequency.setValueAtTime(f, c.currentTime); g.gain.setValueAtTime(v, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d); } catch(e) {} }
+        function setRisk(level) { risk = level; document.querySelectorAll('.risk-btn').forEach(b => b.classList.remove('active')); document.getElementById('risk' + level.charAt(0).toUpperCase() + level.slice(1)).classList.add('active'); updateMultiplierDisplay(); }
+        function updateRows() { rows = parseInt(document.getElementById('rowSlider').value); document.getElementById('rowCount').textContent = rows; createBoard(); updateMultiplierDisplay(); }
+        function changeBet(d) { bet = Math.max(1, bet + d); document.getElementById('betAmount').textContent = bet; document.getElementById('totalBet').textContent = bet.toFixed(2); }
+        function setBet(a) { bet = a; document.getElementById('betAmount').textContent = bet; document.getElementById('totalBet').textContent = bet.toFixed(2); }
+        function toggleAuto() { autoMode = document.getElementById('autoBet').checked; document.getElementById('autoOptions').style.display = autoMode ? 'block' : 'none'; }
         function createBoard() {
             const board = document.getElementById('plinkoBoard');
             board.querySelectorAll('.plinko-peg').forEach(p => p.remove());
-            
-            const boardRect = board.getBoundingClientRect();
-            const boardWidth = boardRect.width || 500;
-            const boardHeight = boardRect.height || 500;
-            
-            const startY = 50;
-            const rowGap = (boardHeight - 100) / rows;
-            const colGap = boardWidth / (rows + 2);
-            
-            for (let row = 0; row < rows; row++) {
-                const pegs = row + 2;
-                const rowY = startY + row * rowGap;
-                const rowWidth = pegs * colGap;
-                const startX = (boardWidth - rowWidth) / 2;
-                
-                for (let col = 0; col < pegs; col++) {
-                    const peg = document.createElement('div');
-                    peg.className = 'plinko-peg';
-                    peg.style.left = (startX + col * colGap) + 'px';
-                    peg.style.top = rowY + 'px';
-                    board.appendChild(peg);
+            const bw = 500, bh = 550, startY = 50, rowGap = (bh - 100) / rows, colGap = bw / (rows + 2);
+            for (let r = 0; r < rows; r++) {
+                const pegs = r + 2, rowY = startY + r * rowGap, rowWidth = pegs * colGap, startX = (bw - rowWidth) / 2;
+                for (let c = 0; c < pegs; c++) {
+                    const p = document.createElement('div'); p.className = 'plinko-peg';
+                    p.style.left = (startX + c * colGap - 6) + 'px'; p.style.top = (rowY - 6) + 'px'; board.appendChild(p);
                 }
             }
         }
-
         function updateMultiplierDisplay() {
-            const mults = multipliers[risk];
-            const adjustedMults = rows === 8 ? mults.slice(0, 9) : 
-                          rows <= 12 ? mults : 
-                          mults.length > rows + 1 ? mults.slice(0, rows + 1) : mults;
-            
-            const list = document.getElementById('multList');
-            list.innerHTML = adjustedMults.map((m, i) => 
-                '<div class="mult-row"><span class="val">' + m + 'x</span><span class="chance">' + (100/adjustedMults.length).toFixed(1) + '%</span></div>'
-            ).join('');
+            const mults = multipliers[risk], adjusted = mults.slice(0, rows + 1);
+            document.getElementById('multList').innerHTML = adjusted.map((m, i) => '<div class="mult-row"><span class="val">' + m.toFixed(2) + 'x</span><span class="chance">' + (100 / adjusted.length).toFixed(1) + '%</span></div>').join('');
         }
-
-        function updateTotalBet() {
-            document.getElementById('totalBet').textContent = bet.toFixed(2);
-        }
-
-        function updateBalance() {
-            document.getElementById('balance').textContent = balance.toFixed(2);
-        }
-
+        function updateBalance() { document.getElementById('balance').textContent = balance.toFixed(2); }
         function dropBall() {
-            if (playing) return;
-            if (balance < bet) {
-                alert('Insufficient balance!');
-                return;
-            }
-            
-            playing = true;
-            balance -= bet;
-            updateBalance();
-            document.getElementById('betBtn').disabled = true;
-            document.getElementById('betBtn').textContent = 'DROPPING...';
-            
-            const ball = document.getElementById('plinkoBall');
-            ball.style.display = 'block';
-            ball.style.left = '240px';
-            ball.style.top = '30px';
-            
-            let x = 240, y = 30;
-            let vx = 0, vy = 0;
-            
-            const boardWidth = 500;
-            const boardHeight = 500;
-            const rowGap = boardHeight / rows;
-            
-            // Get peg positions
-            const pegs = [];
-            for (let row = 0; row < rows; row++) {
-                const pegsInRow = row + 2;
-                const rowY = 50 + row * rowGap;
-                const rowWidth = pegsInRow * (boardWidth / (rows + 2));
-                const startX = (boardWidth - rowWidth) / 2;
-                for (let col = 0; col < pegsInRow; col++) {
-                    pegs.push({x: startX + col * (boardWidth / (rows + 2)), y: rowY});
-                }
-            }
-            
-            const mults = multipliers[risk];
-            const adjustedMults = rows === 8 ? mults.slice(0, 9) : 
-                          rows <= 12 ? mults : 
-                          mults.length > rows + 1 ? mults.slice(0, rows + 1) : mults;
-            
+            if (playing || balance < bet) return;
+            playing = true; balance -= bet; updateBalance(); document.getElementById('betBtn').disabled = true; document.getElementById('betBtn').textContent = 'DROPPING...';
+            const ball = document.getElementById('plinkoBall'); ball.style.display = 'block';
+            const bw = 500, bh = 550, startX = bw / 2, startY = 30;
+            let x = startX, y = startY, vx = (Math.random() - 0.5) * 2, vy = 0;
+            const rowGap = (bh - 100) / rows, colGap = bw / (rows + 2);
+            const pegs = []; for (let r = 0; r < rows; r++) { const pegsInRow = r + 2; const rowY = startY + 20 + r * rowGap; const rowWidth = pegsInRow * colGap; const sx = (bw - rowWidth) / 2; for (let c = 0; c < pegsInRow; c++) pegs.push({ x: sx + c * colGap, y: rowY }); }
+            const mults = multipliers[risk].slice(0, rows + 1);
             const interval = setInterval(() => {
-                vy += 0.9;
-                vx += (Math.random() - 0.5) * 2;
-                x += vx;
-                y += vy;
-                
-                // Bounce off pegs
-                pegs.forEach(p => {
-                    const dx = x - p.x;
-                    const dy = y - p.y;
-                    const d = Math.sqrt(dx*dx + dy*dy);
-                    if (d < 25) {
-                        vx += dx / d * 6;
-                        vy = -Math.abs(vy) * 0.65;
-                        playSound(400 + Math.random() * 200, 0.05, 'sine', 0.1);
-                    }
-                });
-                
-                // Bounds
-                if (x < 20) { x = 20; vx *= -0.5; }
-                if (x > boardWidth - 20) { x = boardWidth - 20; vx *= -0.5; }
-                
-                ball.style.left = (x - 10) + 'px';
-                ball.style.top = (y - 10) + 'px';
-                
-                if (y > boardHeight - 50) {
-                    clearInterval(interval);
-                    ball.style.display = 'none';
-                    
-                    // Calculate winner
-                    const slotWidth = (boardWidth - 20) / adjustedMults.length;
-                    const slotIndex = Math.min(Math.floor((x - 10) / slotWidth), adjustedMults.length - 1);
-                    const mult = adjustedMults[slotIndex] || 1;
-                    
-                    const winnings = bet * mult;
-                    balance += winnings;
-                    updateBalance();
-                    
-                    document.getElementById('winnings').textContent = winnings.toFixed(2);
-                    document.getElementById('winMult').textContent = mult + 'x';
-                    
-                    if (mult >= 1) {
-                        playSound(523, 0.15, 'sine', 0.3);
-                        setTimeout(() => playSound(659, 0.15, 'sine', 0.3), 150);
-                        setTimeout(() => playSound(784, 0.3, 'sine', 0.3), 300);
-                    } else {
-                        playSound(150, 0.3, 'sawtooth', 0.2);
-                    }
-                    
-                    playing = false;
-                    document.getElementById('betBtn').disabled = false;
-                    document.getElementById('betBtn').textContent = 'DROP BALL';
+                vy += 0.8; vx += (Math.random() - 0.5) * 1.5; vx *= 0.98; x += vx; y += vy;
+                pegs.forEach(p => { const dx = x - p.x, dy = y - p.y, d = Math.sqrt(dx * dx + dy * dy); if (d < 20) { vx += dx / d * 5; vy = -Math.abs(vy) * 0.6; playSound(400 + Math.random() * 200, 0.05, 'sine', 0.1); } });
+                if (x < 15) { x = 15; vx *= -0.6; } if (x > bw - 15) { x = bw - 15; vx *= -0.6; }
+                ball.style.left = (x - 11) + 'px'; ball.style.top = (y - 11) + 'px';
+                if (y > bh - 60) {
+                    clearInterval(interval); ball.style.display = 'none';
+                    const slotW = (bw - 30) / mults.length, slotIdx = Math.min(Math.max(0, Math.floor((x - 15) / slotW)), mults.length - 1);
+                    const mult = mults[slotIdx] || 1, winnings = bet * mult; balance += winnings; updateBalance();
+                    document.getElementById('winnings').textContent = winnings.toFixed(2); document.getElementById('winMult').textContent = mult.toFixed(2);
+                    if (mult >= 2) { playSound(523, 0.15); setTimeout(() => playSound(659, 0.15), 150); setTimeout(() => playSound(784, 0.3), 300); } else if (mult >= 1) { playSound(400, 0.2); } else { playSound(150, 0.3, 'sawtooth', 0.2); }
+                    playing = false; document.getElementById('betBtn').disabled = false; document.getElementById('betBtn').textContent = 'DROP BALL';
                 }
             }, 25);
         }
-
-        // Init
-        createBoard();
-        updateMultiplierDisplay();
-        updateTotalBet();
+        createBoard(); updateMultiplierDisplay();
     </script>
 </body>
 </html>
