@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="om-symbol">🕉️</div>
+    <h1>BHOOLA <span>GAMING</span></h1>
+    <p>🕉️ Where reality dissolves 🕉️</p>
+    <a href="/games" class="btn-primary">ENTER TRANCE</a>
+</section>
+
+<section class="categories">
+    <a href="/games" class="cat-btn active">All</a>
+    <a href="/games?category=originals" class="cat-btn">Originals</a>
+    <a href="/games?category=crash" class="cat-btn">Crash</a>
+    <a href="/games?category=slots" class="cat-btn">Slots</a>
+    <a href="/games?category=table" class="cat-btn">Table</a>
+</section>
+
+<section class="games-section">
+    <h2 class="section-title">🔥 <span>POPULAR</span></h2>
+    <div class="games-grid">
+        {% for game in games %}
+        <a href="/game/{{ game.id }}" class="game-card">
+            <div class="game-image">
+                <span>{{ game.image }}</span>
+                <span class="game-rtp">{{ game.rtp }}</span>
+            </div>
+            <div class="game-info">
+                <div class="game-name">{{ game.name }}</div>
+                <div class="game-provider">{{ game.provider }}</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="games-section">
+    <h2 class="section-title">✨ <span>ALL</span> GAMES</h2>
+    <div class="games-grid">
+        {% for game in all_games %}
+        <a href="/game/{{ game.id }}" class="game-card">
+            <div class="game-image">
+                <span>{{ game.image }}</span>
+                <span class="game-rtp">{{ game.rtp }}</span>
+            </div>
+            <div class="game-info">
+                <div class="game-name">{{ game.name }}</div>
+                <div class="game-provider">{{ game.provider }}</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

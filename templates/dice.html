@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DICE - BHOOLA GAMING</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #0a0612;
+            --bg2: #120a1f;
+            --bg3: #1a0d2e;
+            --purple: #9b30ff;
+            --purple2: #bf40ff;
+            --purple3: #7b1fa2;
+            --cyan: #00ffff;
+            --gold: #ffd700;
+            --white: #f0e6ff;
+            --gray: #9966cc;
+            --dark: #1a0a2e;
+            --red: #ff3366;
+            --green: #00ff88;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        .psychedelic-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 30% 30%, rgba(155, 48, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 70%, rgba(255, 0, 255, 0.12) 0%, transparent 50%),
+                        var(--bg);
+            z-index: -2;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(180deg, rgba(155, 48, 255, 0.2), rgba(10, 6, 18, 0.95));
+            border-bottom: 1px solid rgba(155, 48, 255, 0.3);
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 900; font-family: 'Orbitron', sans-serif; }
+        .logo span { color: var(--purple2); }
+        .back { color: var(--gray); }
+
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 2rem;
+            background: rgba(26, 13, 46, 0.6);
+        }
+
+        .balance-box {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(155, 48, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            border: 1px solid var(--purple3);
+        }
+
+        .balance-value { color: var(--purple2); font-weight: 700; }
+
+        .game-main {
+            display: flex;
+            padding: 1.5rem;
+            gap: 1.5rem;
+        }
+
+        .controls {
+            width: 280px;
+            background: linear-gradient(135deg, rgba(155, 48, 255, 0.1), rgba(26, 13, 46, 0.9));
+            border: 2px solid var(--purple3);
+            border-radius: 16px;
+            padding: 1.2rem;
+        }
+
+        .control-label {
+            color: var(--gray);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .direction-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dir-btn {
+            flex: 1;
+            background: var(--bg3);
+            border: 2px solid var(--purple3);
+            color: var(--gray);
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .dir-btn:hover, .dir-btn.active {
+            border-color: var(--purple2);
+            color: var(--purple2);
+            background: rgba(155, 48, 255, 0.2);
+        }
+
+        .bet-input-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .bet-btn-sm {
+            width: 45px;
+            height: 45px;
+            background: var(--bg3);
+            border: 2px solid var(--purple3);
+            color: var(--white);
+            font-size: 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .bet-amount {
+            flex: 1;
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--purple2);
+            text-align: center;
+            text-shadow: 0 0 15px var(--purple2);
+        }
+
+        .preset-btns {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .preset-btn {
+            background: var(--bg3);
+            border: 1px solid var(--purple3);
+            color: var(--gray);
+            padding: 0.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .preset-btn:hover { border-color: var(--purple2); color: var(--purple2); }
+
+        .Roll-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--purple2), var(--purple3));
+            color: var(--white);
+            padding: 1.2rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 30px rgba(155, 48, 255, 0.4);
+        }
+
+        .Roll-btn:hover:not(:disabled) { box-shadow: 0 0 50px var(--purple2); }
+
+        .Roll-btn:disabled { background: var(--dark); color: var(--gray); cursor: not-allowed; }
+
+        .history-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--purple3);
+        }
+
+        .history-label {
+            color: var(--gray);
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .history-rolls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        .history-val {
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .history-val.win { background: rgba(0, 255, 136, 0.2); color: var(--green); }
+        .history-val.lose { background: rgba(255, 51, 102, 0.2); color: var(--red); }
+
+        /* DICE BOARD */
+        .dice-board {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dice-container {
+            text-align: center;
+        }
+
+        .dice-value {
+            font-size: 10rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.1s;
+        }
+
+        .last-roll {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        .win-indicator {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            margin-top: 1rem;
+        }
+
+        /* STATS */
+        .stats-section {
+            width: 220px;
+            background: linear-gradient(135deg, rgba(155, 48, 255, 0.1), rgba(26, 13, 46, 0.9));
+            border: 2px solid var(--purple3);
+            border-radius: 16px;
+            padding: 1.2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--purple3);
+        }
+
+        .stat-label { color: var(--gray); font-size: 0.8rem; }
+        .stat-value { font-weight: 700; color: var(--cyan); }
+
+        @media (max-width: 900px) {
+            .game-main { flex-direction: column; }
+            .stats-section { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="psychedelic-bg"></div>
+    
+    <header>
+        <a href="/" class="logo">BHOOLA<span>GAMING</span></a>
+        <a href="/games" class="back">← Back</a>
+    </header>
+
+    <div class="info-bar">
+        <div>
+            <span style="font-family: 'Orbitron', sans-serif; font-size: 1.4rem;">DICE</span>
+            <span style="color: var(--cyan); font-size: 0.8rem;"> • Bhoola Originals • 95% RTP</span>
+        </div>
+        <div class="balance-box">
+            <span style="color: var(--gray);">BALANCE</span>
+            <span class="balance-value">$<span id="balance">10,000.00</span></span>
+        </div>
+    </div>
+
+    <div class="game-main">
+        <!-- CONTROLS -->
+        <div class="controls">
+            <label class="control-label">Roll Over</label>
+            <div class="direction-toggle">
+                <button class="dir-btn active" id="overBtn" onclick="setDirection('over')">ROLL OVER</button>
+                <button class="dir-btn" id="underBtn" onclick="setDirection('under')">ROLL UNDER</button>
+            </div>
+
+            <label class="control-label">Target Number</label>
+            <div class="bet-input-group">
+                <button class="bet-btn-sm" onclick="changeTarget(-1)">-</button>
+                <div class="bet-amount" id="targetNum">50</div>
+                <button class="bet-btn-sm" onclick="changeTarget(1)">+</button>
+            </div>
+
+            <label class="control-label">Bet Amount</label>
+            <div class="bet-input-group">
+                <button class="bet-btn-sm" onclick="changeBet(-10)">-</button>
+                <div class="bet-amount" id="betAmount">10</div>
+                <button class="bet-btn-sm" onclick="changeBet(10)">+</button>
+            </div>
+
+            <div class="preset-btns">
+                <button class="preset-btn" onclick="setBet(1)">1</button>
+                <button class="preset-btn" onclick="setBet(5)">5</button>
+                <button class="preset-btn" onclick="setBet(10)">10</button>
+                <button class="preset-btn" onclick="setBet(25)">25</button>
+                <button class="preset-btn" onclick="setBet(50)">50</button>
+                <button class="preset-btn" onclick="setBet(100)">100</button>
+                <button class="preset-btn" onclick="setBet(250)">250</button>
+                <button class="preset-btn" onclick="setBet(500)">500</button>
+            </div>
+
+            <button class="Roll-btn" id="RollBtn" onclick="rollDice()">ROLL DICE</button>
+
+            <div class="history-section">
+                <div class="history-label">LAST ROLLS</div>
+                <div class="history-rolls" id="historyRolls"></div>
+            </div>
+        </div>
+
+        <!-- DICE BOARD -->
+        <div class="dice-board">
+            <div class="dice-container">
+                <div class="dice-value" id="diceValue">🎲</div>
+                <div class="last-roll" id="lastRoll">Press ROLL to play</div>
+                <div class="win-indicator" id="winIndicator"></div>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-section">
+            <div class="stat-item">
+                <span class="stat-label">Total Wagered</span>
+                <span class="stat-value" id="totalWagered">$0.00</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Wins</span>
+                <span class="stat-value" id="wins" style="color: var(--green);">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Losses</span>
+                <span class="stat-value" id="losses" style="color: var(--red);">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Win Rate</span>
+                <span class="stat-value" id="winRate">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let balance = 10000;
+        let bet = 10;
+        let target = 50;
+        let direction = 'over';
+        let wins = 0;
+        let losses = 0;
+        let totalWagered = 0;
+        let history = [];
+        let playing = false;
+
+        function playSound(freq, duration, type = 'sine', volume = 0.2) {
+            try {
+                const osc = new (window.AudioContext || window.webkitAudioContext)().createOscillator();
+                const gain = new (window.AudioContext || window.webkitAudioContext)().createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, new (window.AudioContext || window.webkitAudioContext)().currentTime);
+                gain.gain.setValueAtTime(volume, new (window.AudioContext || window.webkitAudioContext)().currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, new (window.AudioContext || window.webkitAudioContext)().currentTime + duration);
+                osc.connect(gain);
+                gain.connect(new (window.AudioContext || window.webkitAudioContext)().destination);
+                osc.start();
+                osc.stop(new (window.AudioContext || window.webkitAudioContext)().currentTime + duration);
+            } catch(e) {}
+        }
+
+        function setDirection(dir) {
+            direction = dir;
+            document.getElementById('overBtn').className = dir === 'over' ? 'dir-btn active' : 'dir-btn';
+            document.getElementById('underBtn').className = dir === 'under' ? 'dir-btn active' : 'dir-btn';
+        }
+
+        function changeTarget(delta) {
+            target = Math.max(1, Math.min(99, target + delta));
+            document.getElementById('targetNum').textContent = target;
+        }
+
+        function changeBet(delta) {
+            bet = Math.max(1, bet + delta);
+            document.getElementById('betAmount').textContent = bet;
+        }
+
+        function setBet(amount) {
+            bet = amount;
+            document.getElementById('betAmount').textContent = bet;
+        }
+
+        function rollDice() {
+            if (playing || balance < bet) return;
+            
+            playing = true;
+            balance -= bet;
+            totalWagered += bet;
+            document.getElementById('balance').textContent = balance.toFixed(2);
+            document.getElementById('RollBtn').disabled = true;
+            document.getElementById('RollBtn').textContent = 'ROLLING...';
+            document.getElementById('winIndicator').textContent = '';
+            
+            let count = 0;
+            const dice = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+            
+            const interval = setInterval(() => {
+                const diceNum = Math.floor(Math.random() * 6);
+                document.getElementById('diceValue').textContent = dice[diceNum];
+                playSound(300 + count * 50, 0.08, 'square', 0.15);
+                count++;
+                
+                if (count > 8) {
+                    clearInterval(interval);
+                    finishRoll();
+                }
+            }, 100);
+        }
+
+        function finishRoll() {
+            const roll = Math.random() * 100;
+            const won = direction === 'over' ? roll > target : roll < target;
+            
+            const diceNum = Math.floor(roll / 100 * 6);
+            const dice = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+            document.getElementById('diceValue').textContent = dice[diceNum];
+            document.getElementById('lastRoll').textContent = roll.toFixed(2);
+            
+            if (won) {
+                balance += bet;
+                wins++;
+                document.getElementById('winIndicator').textContent = 'WIN!';
+                document.getElementById('winIndicator').style.color = 'var(--green)';
+                playSound(523, 0.15, 'sine', 0.3);
+                setTimeout(() => playSound(659, 0.15, 'sine', 0.3), 150);
+                setTimeout(() => playSound(784, 0.3, 'sine', 0.3), 300);
+            } else {
+                losses++;
+                document.getElementById('winIndicator').textContent = 'LOSE';
+                document.getElementById('winIndicator').style.color = 'var(--red)';
+                playSound(150, 0.3, 'sawtooth', 0.25);
+            }
+            
+            updateStats();
+            updateHistory(roll, won);
+            
+            document.getElementById('balance').textContent = balance.toFixed(2);
+            document.getElementById('RollBtn').disabled = false;
+            document.getElementById('RollBtn').textContent = 'ROLL DICE';
+            playing = false;
+        }
+
+        function updateStats() {
+            document.getElementById('totalWagered').textContent = '$' + totalWagered.toFixed(2);
+            document.getElementById('wins').textContent = wins;
+            document.getElementById('losses').textContent = losses;
+            const rate = wins + losses > 0 ? (wins / (wins + losses) * 100).toFixed(0) : 0;
+            document.getElementById('winRate').textContent = rate + '%';
+        }
+
+        function updateHistory(roll, won) {
+            history.unshift({ roll: roll.toFixed(2), won });
+            if (history.length > 10) history.pop();
+            
+            document.getElementById('historyRolls').innerHTML = history.map(h =>
+                '<span class="history-val ' + (h.won ? 'win' : 'lose') + '">' + h.roll + '</span>'
+            ).join('');
+        }
+    </script>
+</body>
+</html>

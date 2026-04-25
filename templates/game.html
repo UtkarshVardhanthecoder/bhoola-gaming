@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ game.name }} - BHOOLA GAMING</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #0a0612;
+            --bg2: #120a1f;
+            --bg3: #1a0d2e;
+            --purple: #9b30ff;
+            --purple2: #bf40ff;
+            --purple3: #7b1fa2;
+            --pink: #ff00ff;
+            --cyan: #00ffff;
+            --gold: #ffd700;
+            --white: #f0e6ff;
+            --gray: #9966cc;
+            --dark: #1a0a2e;
+            --red: #ff3366;
+        }
+
+        body {
+            font-family: 'Philosopher', sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .psychedelic-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 30% 30%, rgba(155, 48, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 70%, rgba(255, 0, 255, 0.12) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 40%),
+                        var(--bg);
+            z-index: -2;
+            animation: bgPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .shiva-glow {
+            position: fixed;
+            top: 20%;
+            left: 20%;
+            font-size: 25rem;
+            opacity: 0.04;
+            animation: shivaSpin 30s linear infinite;
+            z-index: -1;
+            filter: blur(3px);
+        }
+
+        @keyframes shivaSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .transe-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, rgba(155, 48, 255, 0.4), rgba(10, 6, 18, 0.98));
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            flex-direction: column;
+        }
+
+        .transe-overlay.active { display: flex; }
+
+        .transe-symbol {
+            font-size: 8rem;
+            animation: omPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes omPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .transe-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--purple2);
+            margin-top: 2rem;
+        }
+
+        .skip-btn {
+            margin-top: 2rem;
+            background: var(--purple2);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .demo-banner {
+            background: linear-gradient(90deg, var(--purple), var(--pink), var(--purple));
+            background-size: 200% 100%;
+            animation: demoSlide 3s linear infinite;
+            padding: 0.8rem;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        @keyframes demoSlide {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(180deg, rgba(155, 48, 255, 0.2), rgba(10, 6, 18, 0.95));
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(155, 48, 255, 0.3);
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 15px var(--purple2);
+        }
+
+        .logo span { color: var(--purple2); }
+        .back { color: var(--gray); font-size: 0.9rem; }
+        .back:hover { color: var(--purple2); }
+
+        .game-info-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+            background: rgba(26, 13, 46, 0.6);
+        }
+
+        .game-title h1 { 
+            font-size: 1.6rem; 
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 15px var(--purple2);
+        }
+
+        .game-title span { color: var(--cyan); font-size: 0.85rem; text-shadow: 0 0 10px var(--cyan); }
+
+        .balance-box {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(155, 48, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            border: 1px solid var(--purple3);
+        }
+
+        .balance-label { color: var(--gray); font-size: 0.75rem; }
+        .balance-value { color: var(--purple2); font-weight: 700; text-shadow: 0 0 10px var(--purple2); }
+
+        .game-container {
+            max-width: 650px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        .game-display {
+            background: linear-gradient(135deg, rgba(155, 48, 255, 0.1), rgba(26, 13, 46, 0.9));
+            border: 2px solid var(--purple3);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(155, 48, 255, 0.2);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-icon { font-size: 5rem; margin: 1rem 0; }
+
+        .game-value {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            margin: 1rem 0;
+        }
+
+        .game-status { color: var(--gray); font-size: 1rem; }
+
+        .controls {
+            background: linear-gradient(135deg, rgba(155, 48, 255, 0.15), rgba(26, 13, 46, 0.9));
+            border: 2px solid var(--purple3);
+            border-radius: 15px;
+            padding: 1.3rem;
+            margin-top: 1.3rem;
+        }
+
+        .bet-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .bet-btn {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--bg3), var(--bg2));
+            border: 2px solid var(--purple3);
+            color: var(--white);
+            font-size: 1.6rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .bet-btn:hover {
+            border-color: var(--purple2);
+            box-shadow: 0 0 20px rgba(155, 48, 255, 0.5);
+        }
+
+        .bet-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            min-width: 130px;
+            color: var(--purple2);
+            text-shadow: 0 0 15px var(--purple2);
+        }
+
+        .presets {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            background: linear-gradient(135deg, var(--bg3), var(--bg2));
+            border: 1px solid var(--purple3);
+            color: var(--gray);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--purple2);
+            color: var(--purple2);
+        }
+
+        .play-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--purple2), var(--purple3));
+            color: var(--white);
+            padding: 1rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            box-shadow: 0 0 25px rgba(155, 48, 255, 0.4);
+        }
+
+        .play-btn:hover:not(:disabled) {
+            box-shadow: 0 0 40px var(--purple2);
+            transform: translateY(-2px);
+        }
+
+        .play-btn:disabled {
+            background: var(--dark);
+            color: var(--gray);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .result {
+            margin-top: 1rem;
+            padding: 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            display: none;
+        }
+
+        .result.show { display: block; }
+        
+        .result.win {
+            background: linear-gradient(135deg, rgba(155, 48, 255, 0.25), rgba(155, 48, 255, 0.1));
+            border: 2px solid var(--purple2);
+        }
+
+        .result.lose {
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.25), rgba(255, 51, 102, 0.1));
+            border: 2px solid var(--red);
+        }
+
+        .result-amount {
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .result.win .result-amount { color: var(--cyan); text-shadow: 0 0 15px var(--cyan); }
+        .result.lose .result-amount { color: var(--red); }
+
+        .sound-toggle {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            background: var(--purple2);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 0 20px var(--purple2);
+        }
+
+        .history {
+            display: flex;
+            justify-content: center;
+            gap: 0.3rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .history-item {
+            padding: 0.3rem 0.6rem;
+            border-radius: 5px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        .history-item.win { background: rgba(0, 255, 255, 0.2); color: var(--cyan); }
+        .history-item.lose { background: rgba(255, 51, 102, 0.2); color: var(--red); }
+    </style>
+</head>
+<body>
+    <div class="psychedelic-bg"></div>
+    <div class="shiva-glow">🕉️</div>
+
+    <div class="transe-overlay active" id="transeOverlay">
+        <div class="transe-symbol">🕉️</div>
+        <div class="transe-text">🕉�� Entering Trance... 🕉️</div>
+        <button class="skip-btn" onclick="skipTranse()">START GAME</button>
+    </div>
+    
+    <header>
+        <a href="/" class="logo">BHOOLA<span>GAMING</span></a>
+        <a href="/games" class="back">← Back</a>
+    </header>
+
+    <div class="demo-banner">
+        🎮 DEMO MODE - NO REAL MONEY - {{ game.name }}
+    </div>
+
+    <div class="game-info-bar">
+        <div class="game-title">
+            <h1>{{ game.name }}</h1>
+            <span>{{ game.provider }} • {{ game.rtp }} RTP</span>
+        </div>
+        <div class="balance-box">
+            <span class="balance-label">BALANCE</span>
+            <span class="balance-value">$<span id="balance">10,000.00</span></span>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <div class="game-display">
+            <div class="game-icon" id="gameIcon">{{ game.image }}</div>
+            <div class="game-value" id="gameValue" style="color: var(--cyan);">--</div>
+            <div class="game-status" id="gameStatus">Press PLAY to begin</div>
+        </div>
+
+        <div class="controls">
+            <div class="bet-row">
+                <button class="bet-btn" onclick="changeBet(-10)">-</button>
+                <div class="bet-amount">$<span id="betAmount">{{ game.defaultBet }}</span></div>
+                <button class="bet-btn" onclick="changeBet(10)">+</button>
+            </div>
+            <div class="presets">
+                <button class="preset-btn" onclick="setBet(1)">$1</button>
+                <button class="preset-btn" onclick="setBet(10)">$10</button>
+                <button class="preset-btn" onclick="setBet(50)">$50</button>
+                <button class="preset-btn" onclick="setBet(100)">$100</button>
+                <button class="preset-btn" onclick="setBet(500)">$500</button>
+            </div>
+            <button class="play-btn" id="playBtn" onclick="play()">PLAY ${{ game.defaultBet }}</button>
+        </div>
+
+        <div class="result" id="result">
+            <div class="result-amount" id="resultAmount"></div>
+        </div>
+
+        <div class="history" id="history"></div>
+    </div>
+
+    <button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</button>
+
+    <script>
+        // AUDIO SYSTEM
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioContext();
+        }
+
+        function playTone(freq, duration, type = 'sine', volume = 0.3) {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) {}
+        }
+
+        function playSound(type) {
+            initAudio();
+            switch(type) {
+                case 'click': playTone(800, 0.1, 'sine', 0.2); break;
+                case 'win': 
+                    playTone(523, 0.15, 'sine', 0.3);
+                    setTimeout(() => playTone(659, 0.15, 'sine', 0.3), 150);
+                    setTimeout(() => playTone(784, 0.3, 'sine', 0.3), 300);
+                    break;
+                case 'lose': playTone(150, 0.3, 'sawtooth', 0.2); break;
+                case 'roll': playTone(300, 0.08, 'square', 0.1); break;
+                case 'crash': playTone(100, 0.5, 'sawtooth', 0.4); break;
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // GAME STATE
+        let balance = 10000;
+        let bet = {{ game.defaultBet }};
+        let playing = false;
+        let history = [];
+        let gameName = '{{ game.name }}';
+
+        function skipTranse() {
+            document.getElementById('transeOverlay').classList.remove('active');
+            playSound('win');
+        }
+
+        function updateBalance() {
+            document.getElementById('balance').textContent = balance.toFixed(2);
+        }
+
+        function changeBet(delta) {
+            bet = Math.max(1, bet + delta);
+            document.getElementById('betAmount').textContent = bet;
+            document.getElementById('playBtn').textContent = 'PLAY $' + bet;
+            playSound('click');
+        }
+
+        function setBet(amount) {
+            bet = amount;
+            document.getElementById('betAmount').textContent = bet;
+            document.getElementById('playBtn').textContent = 'PLAY $' + bet;
+            playSound('click');
+        }
+
+        function addToHistory(won, value) {
+            history.unshift({ won, value });
+            if (history.length > 10) history.pop();
+            const historyDiv = document.getElementById('history');
+            historyDiv.innerHTML = history.map(h => 
+                '<span class="history-item ' + (h.won ? 'win' : 'lose') + '">' + h.value + '</span>'
+            ).join('');
+        }
+
+        function showResult(won, amount) {
+            const result = document.getElementById('result');
+            result.className = 'result show ' + (won ? 'win' : 'lose');
+            document.getElementById('resultAmount').textContent = won ? '+$' + amount.toFixed(2) : '-$' + bet.toFixed(2);
+            if (won) {
+                balance += amount;
+                playSound('win');
+                addToHistory(true, '+' + amount.toFixed(0));
+            } else {
+                playSound('lose');
+                addToHistory(false, '-' + bet.toFixed(0));
+            }
+            updateBalance();
+        }
+
+        // MAIN PLAY FUNCTION
+        function play() {
+            if (playing) return;
+            playing = true;
+            const btn = document.getElementById('playBtn');
+            btn.disabled = true;
+            btn.textContent = 'PLAYING...';
+            document.getElementById('result').className = 'result';
+            
+            // ALL GAMES
+            if (gameName === 'DICE') playDice();
+            else if (gameName === 'PLINKO') playPlinko();
+            else if (gameName === 'MINES') playMines();
+            else if (gameName === 'LIMBO') playLimbo();
+            else if (gameName === 'AVIATOR' || gameName === 'JETX' || gameName === 'CRASH') playCrash();
+            else if (gameName === 'HILO') playHilo();
+            else if (gameName === 'ROULETTE') playRoulette();
+            else if (gameName === 'KENO') playKeno();
+            else if (gameName === 'BLACKJACK') playBlackjack();
+            else playGeneric();
+        }
+
+        function playDice() {
+            const icon = document.getElementById('gameIcon');
+            const value = document.getElementById('gameValue');
+            const status = document.getElementById('gameStatus');
+            let count = 0;
+            const faces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+            const interval = setInterval(() => {
+                icon.textContent = faces[Math.floor(Math.random() * 6)];
+                value.textContent = (Math.random() * 100).toFixed(0);
+                playSound('roll');
+                count++;
+                if (count > 8) {
+                    clearInterval(interval);
+                    const roll = Math.random() * 100;
+                    const won = roll > 50;
+                    const faces2 = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+                    icon.textContent = faces2[Math.floor(roll / 100 * 6)];
+                    value.textContent = roll.toFixed(2);
+                    value.style.color = won ? 'var(--cyan)' : 'var(--red)';
+                    status.textContent = won ? 'You won!' : 'Rolled ' + roll.toFixed(2);
+                    showResult(won, won ? bet : 0);
+                    finishGame();
+                }
+            }, 100);
+        }
+
+        function playPlinko() {
+            const value = document.getElementById('gameValue');
+            const status = document.getElementById('gameStatus');
+            const mults = [0.5,1,2,5,10,25,10,5,2,1,0.5];
+            let count = 0;
+            const interval = setInterval(() => {
+                const mult = mults[Math.floor(Math.random() * mults.length)];
+                value.textContent = mult + 'x';
+                value.style.color = 'var(--cyan)';
+                playSound('click');
+                count++;
+                if (count >= 5 + Math.floor(Math.random() * 5)) {
+                    clearInterval(interval);
+                    const won = mult >= 1;
+                    value.style.color = won ? 'var(--cyan)' : 'var(--red)';
+                    status.textContent = won ? mult + 'x WIN!' : mult + 'x';
+                    showResult(won, won ? bet * (mult - 1) : 0);
+                    finishGame();
+                }
+            }, 150);
+        }
+
+        function playMines() {
+            const icon = document.getElementById('gameIcon');
+            const value = document.getElementById('gameValue');
+            const status = document.getElementById('gameStatus');
+            icon.textContent = '💎';
+            setTimeout(() => {
+                const won = Math.random() > 0.2;
+                if (won) {
+                    icon.textContent = '💎';
+                    value.textContent = '+' + (bet * 0.2).toFixed(0);
+                    value.style.color = 'var(--gold)';
+                    status.textContent = 'Gold found!';
+                    balance += bet * 0.2;
+                    updateBalance();
+                    addToHistory(true, '+' + (bet * 0.2).toFixed(0));
+                    playSound('win');
+                } else {
+                    icon.textContent = '💣';
+                    value.textContent = '-' + bet;
+                    value.style.color = 'var(--red)';
+                    status.textContent = 'BOOM!';
+                    showResult(false, 0);
+                }
+                finishGame();
+            }, 500);
+        }
+
+        function playLimbo() {
+            const value = document.getElementById('gameValue');
+            const status = document.getElementById('gameStatus');
+            let mult = 1;
+            const interval = setInterval(() => {
+                mult += Math.random() * 0.3;
+                value.textContent = mult.toFixed(2) + 'x';
+                value.style.color = 'var(--cyan)';
+                if (mult > 3 || Math.random() < 0.1) {
+                    clearInterval(interval);
+                    const won = mult >= 2;
+                    value.style.color = won ? 'var(--cyan)' : 'var(--red)';
+                    status.textContent = won ? 'Cashed at ' + mult.toFixed(2) + 'x!' : 'Crashed at ' + mult.toFixed(2) + 'x';
+                    showResult(won, won ? bet * (mult - 1) : 0);
+                    finishGame();
+                }
+            }, 80);
+        }
+
+        function playCrash() {
+            const value = document.getElementById('gameValue');
+            const icon = document.getElementById('gameIcon');
+            const status = document.getElementById('gameStatus');
+            let mult = 1;
+            icon.textContent = '✈️';
+            const interval = setInterval(() => {
+                mult += Math.random() * 0.25;
+                value.textContent = mult.toFixed(2) + 'x';
+                value.style.color = 'var(--cyan)';
+                if (Math.random() < 0.05) {
+                    clearInterval(interval);
+                    value.style.color = 'var(--red)';
+                    icon.textContent = '💥';
+                    status.textContent = 'CRASHED at ' + mult.toFixed(2) + 'x!';
+                    playSound('crash');
+                    showResult(false, 0);
+                    finishGame();
+                }
+            }, 100);
+        }
+
+        function playHilo() {
+            const icon = document.getElementById('gameIcon');
+            const value = document.getElementById('gameValue');
+            const status = document.getElementById('gameStatus');
+            const cards = ['A','K','Q','J','10','9','8','7','6','5','4','3','2'];
+            const card = cards[Math.floor(Math.random() * 13)];
+            icon.textContent = '🃏';
+            value.textContent = card;
+            const won = Math.random() > 0.45;
+            value.style.color = won ? 'var(--cyan)' : 'var(--red)';
+            status.textContent = won ? 'You won!' : card + ' - Try again';
+            showResult(won, won ? bet : 0);
+            finishGame();
+        }
+
+        function playRoulette() {
+            const value = document.getElementById('gameValue');
+            const status = document.getElementById('gameStatus');
+            let num = 0;
+            const interval = setInterval(() => {
+                num = Math.floor(Math.random() * 37);
+                value.textContent = num === 0 ? '00' : num;
+                playSound('roll');
+                if (num > 30) {
+                    clearInterval(interval);
+                    const won = num === 0 || num === 1 || num === 3 || num === 7 || num === 12 || num === 15 || num === 18 || num === 19 || num === 21 || num === 25 || num === 27 || num === 32 || num === 36;
+                    value.style.color = won ? 'var(--cyan)' : 'var(--red)';
+                    status.textContent = won ? num + ' WIN!' : 'Number: ' + num;
+                    showResult(won, won ? bet * 35 : 0);
+                    finishGame();
+                }
+            }, 100);
+        }
+
+        function playKeno() {
+            const icon = document.getElementById('gameIcon');
+            const value = document.getElementById('gameValue');
+            const status = document.getElementById('gameStatus');
+            let matches = 0;
+            let count = 0;
+            const interval = setInterval(() => {
+                icon.textContent = '🎱';
+                value.textContent = Math.floor(Math.random() * 80) + 1;
+                playSound('click');
+                count++;
+                if (count >= 10) {
+                    clearInterval(interval);
+                    matches = Math.floor(Math.random() * 10);
+                    const won = matches >= 4;
+                    value.textContent = matches + '/10';
+                    value.style.color = won ? 'var(--cyan)' : 'var(--red)';
+                    status.textContent = won ? matches + ' matches!' : matches + ' matches';
+                    showResult(won, won ? bet * 3 : 0);
+                    finishGame();
+                }
+            }, 200);
+        }
+
+        function playBlackjack() {
+            const icon = document.getElementById('gameIcon');
+            const value = document.getElementById('gameValue');
+            const status = document.getElementById('gameStatus');
+            icon.textContent = '🃋';
+            const player = Math.floor(Math.random() * 21) + 1;
+            const dealer = Math.floor(Math.random() * 21) + 1;
+            value.textContent = player + ' vs ' + dealer;
+            const won = player > dealer;
+            value.style.color = won ? 'var(--cyan)' : 'var(--red)';
+            status.textContent = won ? 'You win!' : 'Dealer wins';
+            showResult(won, won ? bet : 0);
+            finishGame();
+        }
+
+        function playGeneric() {
+            const icon = document.getElementById('gameIcon');
+            const value = document.getElementById('gameValue');
+            const status = document.getElementById('gameStatus');
+            setTimeout(() => {
+                const won = Math.random() > 0.45;
+                icon.textContent = won ? '🎰' : '💥';
+                value.textContent = won ? 'WIN!' : 'LOSE';
+                value.style.color = won ? 'var(--cyan)' : 'var(--red)';
+                status.textContent = won ? 'You won!' : 'Try again!';
+                showResult(won, won ? bet : 0);
+                finishGame();
+            }, 1000);
+        }
+
+        function finishGame() {
+            playing = false;
+            const btn = document.getElementById('playBtn');
+            btn.disabled = false;
+            btn.textContent = 'PLAY $' + bet;
+        }
+
+        // Auto-show transe animation on load
+        setTimeout(() => {
+            document.getElementById('transeOverlay').classList.remove('active');
+        }, 2500);
+    </script>
+</body>
+</html>
